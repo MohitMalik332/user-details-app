@@ -22,22 +22,23 @@ function Home() {
 
 
   return (
-    <div>
-      <h1>Users List</h1>
+    <div className="home-container">
+    <h1 className="heading">User Directory</h1>
 
-      {
-        users.map((user, index) => (
-          <div
-            key={index}
-            onClick={() => navigate(`/user/${index}`)}
-            style={{ cursor: "pointer", border: "1px solid black", margin: "10px", padding: "10px" }}
-          >
-            <img src={user.picture.medium} />
-            <h3>{user.name.first}</h3>
-          </div>
-        ))
-      }
+    <div className="users">
+      {users.map((user, index) => (
+        <div
+          className="card"
+          key={index}
+          onClick={() => navigate(`/user/${index}`, { state: user })}
+        >
+          <img src={user.picture.large} alt="user" />
+          <h3>{user.name.first} {user.name.last}</h3>
+          <p>{user.email}</p>
+        </div>
+      ))}
     </div>
+  </div>
   )
 
 }
